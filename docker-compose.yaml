@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: mern_backend
+    ports:
+      - "5000:5000"
+    # This loads your MONGO_URI, JWT_SECRET, and Cloudinary keys
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: mern_frontend
+    ports:
+      - "80:80"
+    # This ensures the backend starts before the frontend tries to connect
+    depends_on:
+      - backend
+    restart: always
+
+networks:
+  default:
+    name: mern_network
